@@ -34,6 +34,10 @@ The full training log is in [`notebooks/training_run.ipynb`](notebooks/training_
 - **Small objects are hard.** Litter has the lowest recall: the model misses about 6 in 10 pieces.
 - **The validation score is probably optimistic.** The original split was random by image, and frames from the same video look alike. `make_dataset.py` now keeps each video in one split. The results above come from the original split, and I have not retrained yet.
 
+## Data
+
+About 345 images from the [Littering dataset](https://universe.roboflow.com/thesis-kztn8/littering-whlsk) by "thesis" on Roboflow Universe, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I did not use its original labels (types of littering action). I created new ones for four object classes with OWLv2. The sample image above comes from this dataset, with detection boxes added.
+
 ## Run it
 
 ```bash
@@ -46,4 +50,4 @@ python src/train.py --data data/yolo/data.yaml
 python src/detect.py --weights path/to/best.pt --image street.jpg
 ```
 
-The dataset and trained weights are not included. The scripts in `src/` are a cleaned-up version of the code used in the notebook.
+The images and trained weights are not included in this repo. The scripts in `src/` are a cleaned-up version of the code used in the notebook.
