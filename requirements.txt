@@ -1,0 +1,7 @@
+ultralytics
+onnx
+onnxslim
+onnxruntime
+pillow
+python-dotenv
+requests
